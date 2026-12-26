@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CEDAS — Ceker Pedas Bikin Nagih</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #b91c1c;
+        --primary-dark: #7f1d1d;
+        --primary-light: #fee2e2;
+        --accent: #f59e0b;
+        --bg: #fffbf7;
+        --surface: #ffffff;
+        --text: #1f2937;
+        --text-muted: #6b7280;
+        --radius: 18px;
+        --shadow: 0 12px 30px rgba(185, 28, 28, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Navbar */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(255, 251, 247, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(185, 28, 28, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1180px;
+        margin: auto;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        font-size: 1.65rem;
+        font-weight: 800;
+        color: var(--primary);
+        text-decoration: none;
+        letter-spacing: -0.5px;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      .btn-wa-nav {
+        background: var(--primary);
+        color: #fff !important;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-weight: 700 !important;
+        transition:
+          transform 0.2s,
+          background 0.2s !important;
+      }
+
+      .btn-wa-nav:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+      }
+
+      .hamburger span {
+        width: 26px;
+        height: 3px;
+        background: var(--primary);
+        border-radius: 4px;
+      }
+
+      /* Hero Section */
+      .hero {
+        max-width: 1180px;
+        margin: auto;
+        padding: 64px 24px 80px;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--primary-light);
+        color: var(--primary);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        margin-bottom: 18px;
+      }
+
+      .hero h1 {
+        font-size: 3.1rem;
+        line-height: 1.15;
+        font-weight: 800;
+        margin-bottom: 16px;
+        color: #111827;
+      }
+
+      .typewriter {
+        color: var(--primary);
+        border-right: 3px solid var(--primary);
+        padding-right: 4px;
+        animation: blink 0.8s infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          border-color: transparent;
+        }
+      }
+
+      .hero p {
+        font-size: 1.08rem;
+        color: var(--text-muted);
+        margin-bottom: 28px;
+        max-width: 520px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--primary);
+        color: #fff;
+        text-decoration: none;
+        padding: 14px 28px;
+        border-radius: 999px;
+        font-weight: 700;
+        box-shadow: 0 10px 24px rgba(185, 28, 28, 0.28);
+        transition: all 0.25s;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #fff;
+        color: var(--primary);
+        border: 2px solid var(--primary);
+        text-decoration: none;
+        padding: 12px 26px;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: all 0.25s;
+      }
+
+      .btn-secondary:hover {
+        background: var(--primary-light);
+      }
+
+      .hero-gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .hero-gallery img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        transition: transform 0.35s ease;
+      }
+
+      .hero-gallery img:first-child {
+        grid-column: span 2;
+        height: 260px;
+      }
+
+      .hero-gallery img:hover {
+        transform: scale(1.03);
+      }
+
+      /* About Section */
+      .about-section {
+        background: linear-gradient(135deg, #991b1b, #dc2626);
+        color: #fff;
+        padding: 84px 24px;
+      }
+
+      .about-container {
+        max-width: 1180px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .about-container h2 {
+        font-size: 2.3rem;
+        font-weight: 800;
+        margin-bottom: 16px;
+      }
+
+      .about-container p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.05rem;
+        margin-bottom: 20px;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .feature-card {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(8px);
+        padding: 22px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .feature-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+      }
+
+      .feature-card p {
+        font-size: 0.9rem;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      /* Products Section */
+      .section {
+        max-width: 1180px;
+        margin: auto;
+        padding: 84px 24px;
+      }
+
+      .section-header {
+        text-align: center;
+        max-width: 640px;
+        margin: 0 auto 48px;
+      }
+
+      .section-header h2 {
+        font-size: 2.3rem;
+        font-weight: 800;
+        color: #111827;
+        margin-bottom: 10px;
+      }
+
+      .section-header p {
+        color: var(--text-muted);
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 26px;
+      }
+
+      .product-card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.25s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-6px);
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+
+      .product-body {
+        padding: 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .level-tag {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+        width: fit-content;
+      }
+
+      .tag-mild {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .tag-hot {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .tag-extreme {
+        background: #7f1d1d;
+        color: #fff;
+      }
+
+      .product-body h3 {
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      .product-body p {
+        font-size: 0.92rem;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+        flex: 1;
+      }
+
+      .product-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .price {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      .btn-order {
+        background: var(--primary);
+        color: #fff;
+        text-decoration: none;
+        padding: 9px 16px;
+        border-radius: 999px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        transition: background 0.2s;
+      }
+
+      .btn-order:hover {
+        background: var(--primary-dark);
+      }
+
+      /* Testimonials */
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+      }
+
+      .testi-card {
+        background: #fff;
+        padding: 26px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        border-left: 4px solid var(--primary);
+      }
+
+      .stars {
+        color: var(--accent);
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+      }
+
+      .testi-card p {
+        font-style: italic;
+        color: var(--text);
+        margin-bottom: 14px;
+      }
+
+      .testi-card strong {
+        font-size: 0.95rem;
+        color: var(--primary);
+      }
+
+      /* Map (Fixed Full Width Mobile & Desktop) */
+      .map-wrapper {
+        position: relative;
+        width: 100%;
+        height: 360px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background: #fff;
+      }
+
+      .map-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100% !important;
+        height: 100% !important;
+        border: 0;
+        display: block;
+      }
+
+      /* Footer */
+      footer {
+        background: #111827;
+        color: #e5e7eb;
+        padding: 60px 24px 28px;
+      }
+
+      .footer-grid {
+        max-width: 1180px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 36px;
+        padding-bottom: 36px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      footer h3 {
+        color: #fff;
+        font-size: 1.2rem;
+        margin-bottom: 14px;
+      }
+
+      footer p,
+      footer a {
+        color: #9ca3af;
+        font-size: 0.92rem;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      footer a:hover {
+        color: #fff;
+      }
+
+      .copyright {
+        text-align: center;
+        margin-top: 24px;
+        font-size: 0.85rem;
+        color: #9ca3af;
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 860px) {
+        .hero,
+        .about-container {
+          grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+          font-size: 2.3rem;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 68px;
+          left: 0;
+          right: 0;
+          background: #fff;
+          flex-direction: column;
+          padding: 20px;
+          box-shadow: var(--shadow);
+        }
+
+        .nav-links.active {
+          display: flex;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="#home" class="logo">CEDAS<span>.</span></a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#varian">Varian</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+          <li><a href="#lokasi">Lokasi</a></li>
+          <li>
+            <a
+              href="https://wa.me/6285117635630?text=Halo%20CEDAS%2C%20saya%20mau%20pesan%20ceker%20pedasnya!"
+              target="_blank"
+              class="btn-wa-nav"
+            >
+              Pesan via WA
+            </a>
+          </li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+      <div>
+        <div class="badge">🔥 Pedas Nampol • Empuk Banget</div>
+        <h1>
+          Ceker Pedas <br /><span class="typewriter" id="typewriter"></span>
+        </h1>
+        <p>
+          Nikmati sensasi ceker ayam pilihan yang dimasak perlahan sampai empuk,
+          dibalut bumbu rempah pedas racikan khas CEDAS dengan taburan daun
+          jeruk segar. Cocok buat makan siang atau teman santai!
+        </p>
+        <div class="hero-buttons">
+          <a
+            href="https://wa.me/6285117635630?text=Halo%20CEDAS%2C%20saya%20mau%20order%20Ceker%20Pedas!"
+            target="_blank"
+            class="btn-primary"
+          >
+            Pesan Sekarang
+          </a>
+          <a href="#varian" class="btn-secondary">Lihat Varian</a>
+        </div>
+      </div>
+
+      <div class="hero-gallery">
+        <img
+          src="WhatsApp Image 2026-12-26 at 13.17.30.jpeg"
+          alt="Nasi Ceker Pedas CEDAS"
+        />
+        <img
+          src="WhatsApp Image 2026-12-26 at 13.18.31.jpeg"
+          alt="Paket Ceker Pedas Lengkap"
+        />
+        <img
+          src="WhatsApp Image 2026-12-26 at 13.19.47.jpeg"
+          alt="Ceker Pedas Daun Jeruk"
+        />
+      </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="about-section" id="tentang">
+      <div class="about-container">
+        <div>
+          <h2>Tentang CEDAS</h2>
+          <p>
+            <strong>CEDAS (Ceker Pedas)</strong> hadir buat kamu pecinta pedas
+            sejati yang nggak mau kompromi soal rasa dan kualitas. Setiap porsi
+            disajikan higienis dalam kemasan praktis, lengkap dengan nasi hangat
+            pulen.
+          </p>
+          <p>
+            Dibuat fresh setiap hari dari cabai rawit pilihan, daun jeruk wangi,
+            dan rempah nusantara tanpa bahan pengawet.
+          </p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>🍖 Super Empuk</h3>
+            <p>
+              Direbus lama sampai bumbu meresap dan daging mudah lepas dari
+              tulang.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>🌶️ Pedas Nampol</h3>
+            <p>
+              Racikan cabai asli dengan aroma daun jeruk yang bikin ketagihan.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>📦 Kemasan Rapi</h3>
+            <p>
+              Box sekat food-grade, praktis untuk makan di rumah atau kantor.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>⚡ Fresh Harian</h3>
+            <p>Dimasak setiap hari agar rasa dan kesegaran selalu terjaga.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Varian Produk -->
+    <section class="section" id="varian">
+      <div class="section-header">
+        <h2>Varian Favorit CEDAS</h2>
+        <p>
+          Pilih paket ceker pedas sesuai level pedas favoritmu dan langsung
+          pesan lewat WhatsApp.
+        </p>
+      </div>
+
+      <div class="products-grid">
+        <div class="product-card">
+          <img
+            src="WhatsApp Image 2026-12-26 at 13.17.30.jpeg"
+            alt="CEDAS Original"
+          />
+          <div class="product-body">
+            <span class="level-tag tag-mild">Level 1 • Pedas Gurih</span>
+            <h3>CEDAS Original + Nasi</h3>
+            <p>
+              Perpaduan gurih rempah dan pedas ringan dengan taburan wijen dan
+              daun jeruk segar.
+            </p>
+            <div class="product-footer">
+              <span class="price">Rp 18.000</span>
+              <a
+                href="https://wa.me/6285117635630?text=Halo%20CEDAS%2C%20saya%20mau%20pesan%20CEDAS%20Original%20%2B%20Nasi"
+                target="_blank"
+                class="btn-order"
+                >Pesan</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img
+            src="WhatsApp Image 2026-12-26 at 13.18.31.jpeg"
+            alt="CEDAS Daun Jeruk"
+          />
+          <div class="product-body">
+            <span class="level-tag tag-hot">Level 2 • Pedas Sedang</span>
+            <h3>CEDAS Daun Jeruk + Nasi</h3>
+            <p>
+              Aroma daun jeruk yang ekstra wangi berpadu dengan bumbu merah
+              pedas mantap.
+            </p>
+            <div class="product-footer">
+              <span class="price">Rp 20.000</span>
+              <a
+                href="https://wa.me/6285117635630?text=Halo%20CEDAS%2C%20saya%20mau%20pesan%20CEDAS%20Daun%20Jeruk%20%2B%20Nasi"
+                target="_blank"
+                class="btn-order"
+                >Pesan</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img
+            src="WhatsApp Image 2026-12-26 at 13.19.47.jpeg"
+            alt="CEDAS Extra Pedas"
+          />
+          <div class="product-body">
+            <span class="level-tag tag-extreme">Level 3 • Extra Pedas</span>
+            <h3>CEDAS Jontor + Nasi</h3>
+            <p>
+              Khusus penantang pedas! Limpahan cabai rawit merah dengan sensasi
+              pedas membakar.
+            </p>
+            <div class="product-footer">
+              <span class="price">Rp 22.000</span>
+              <a
+                href="https://wa.me/6285117635630?text=Halo%20CEDAS%2C%20saya%20mau%20pesan%20CEDAS%20Jontor%20%2B%20Nasi"
+                target="_blank"
+                class="btn-order"
+                >Pesan</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section class="section" id="testimoni" style="padding-top: 0">
+      <div class="section-header">
+        <h2>Kata Pelanggan</h2>
+        <p>Mereka sudah coba dan ketagihan pedasnya CEDAS!</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            "Cekernya beneran empuk banget, bumbunya medok dan wangi daun
+            jeruknya kerasa. Auto repeat order!"
+          </p>
+          <strong>— Rina, Semarang</strong>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            "Level 3 Jontornya mantap jiwa! Kemasannya rapi, nasinya pulen, pas
+            banget buat makan siang."
+          </p>
+          <strong>— Dimas, Tembalang</strong>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            "Porsinya ngenyangin dan harganya ramah di kantong. Cocok buat acara
+            kumpul bareng teman."
+          </p>
+          <strong>— Ayu, Banyumanik</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lokasi -->
+    <section class="section" id="lokasi" style="padding-top: 0">
+      <div class="section-header">
+        <h2>Lokasi Kami</h2>
+        <p>Melayani pemesanan area Semarang dan sekitarnya.</p>
+      </div>
+      <div class="map-wrapper">
+        <iframe
+          src="https://maps.google.com/maps?q=Semarang,+Jawa+Tengah&t=&z=13&ie=UTF8&iwloc=&output=embed"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <h3>CEDAS.</h3>
+          <p>
+            Ceker Pedas racikan rumahan dengan cita rasa autentik, empuk, dan
+            pedas bikin nagih.
+          </p>
+        </div>
+        <div>
+          <h3>Menu Cepat</h3>
+          <a href="#home">Beranda</a>
+          <a href="#tentang">Tentang Kami</a>
+          <a href="#varian">Varian Produk</a>
+          <a href="#testimoni">Testimoni</a>
+        </div>
+        <div>
+          <h3>Hubungi Kami</h3>
+          <a href="https://wa.me/6285117635630" target="_blank"
+            >WhatsApp: 0851-1763-5630</a
+          >
+          <p>Semarang, Jawa Tengah</p>
+          <p>Buka Setiap Hari: 10.00 - 21.00 WIB</p>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2026 CEDAS (Ceker Pedas). All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      // Mobile Menu
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("navLinks");
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+
+      // Tutup menu mobile otomatis saat link diklik
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+        });
+      });
+
+      // Typewriter Effect
+      const words = [
+        "Bikin Nagih!",
+        "Super Empuk!",
+        "Pedas Nampol!",
+        "Daun Jeruk!",
+      ];
+      let wordIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      const typewriterEl = document.getElementById("typewriter");
+
+      function type() {
+        const current = words[wordIndex];
+        if (isDeleting) {
+          typewriterEl.textContent = current.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          typewriterEl.textContent = current.substring(0, charIndex + 1);
+          charIndex++;
+        }
+
+        if (!isDeleting && charIndex === current.length) {
+          setTimeout(() => (isDeleting = true), 1400);
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+        }
+
+        setTimeout(type, isDeleting ? 55 : 95);
+      }
+      type();
+    </script>
+  </body>
+</html>
